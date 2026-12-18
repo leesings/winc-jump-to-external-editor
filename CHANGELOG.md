@@ -3,6 +3,7 @@
 ## 0.5.0
 
 - Rename the plugin id from `winc-jump` to `winc-jump-to-external-editor`.
+- Add README, README.zh-CN and the Apache 2.0 license.
 - Use Winc's command variables directly in Arguments: `${file:path}`, `${project:root}`, `${file:dir}`, `${file:name}`, `${file:line}`, `${file:column}`, `${selection:startLine}`, `${selection:startColumn}`, `${selection:endLine}` and `${selection:endColumn}`, replacing the plugin's own placeholders; requires Winc 0.3.798 or later.
 
 ## 0.4.2

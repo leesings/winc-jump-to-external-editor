@@ -2,7 +2,7 @@
   "plugin.name": "Jump to External Editor",
   "plugin.description": "Open files and folders in an external editor from Winc context menus.",
   "setting.editor.title": "Editor location",
-  "setting.editor.description": "Command name or full path to the target editor executable. The automatic value is zed, and D:\\Dev\\Zed\\bin\\Zed.exe on Windows. Use Browse to pick another executable.",
+  "setting.editor.description": "Command name or full path to the target editor executable. The automatic value is zed, and Zed.exe on Windows. Use Browse to pick another executable.",
   "setting.args.title": "Arguments",
   "setting.args.description": "Arguments passed to the editor, separated by ;. Variables: ${file:path}, ${project:root}, ${file:dir}, ${file:name}, ${file:line}, ${file:column}, ${selection:startLine}, ${selection:startColumn}, ${selection:endLine}, ${selection:endColumn}. Position variables are set in the cursor entry; when one is empty, a preceding : is removed and empty arguments are dropped.",
   "command.openFile": "Open in External Editor",

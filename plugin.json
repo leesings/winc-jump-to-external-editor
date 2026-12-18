@@ -1,0 +1,127 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "id": "winc-jump-to-external-editor",
+  "name": "%plugin.name%",
+  "description": "%plugin.description%",
+  "version": "0.5.0",
+  "winc": ">=0.3.798",
+  "permissions": ["process"],
+  "contributes": {
+    "settings": [
+      {
+        "key": "editor",
+        "title": "%setting.editor.title%",
+        "description": "%setting.editor.description%",
+        "type": "choice",
+        "discover": {
+          "path": ["zed", "zed.exe", "Zed.exe"],
+          "browse": "file",
+          "auto": { "default": "zed", "windows": "Zed.exe" }
+        }
+      },
+      {
+        "key": "args",
+        "title": "%setting.args.title%",
+        "description": "%setting.args.description%",
+        "type": "string",
+        "default": "${project:root} ; ${file:path}:${file:line}:${file:column}"
+      }
+    ],
+    "commands": [
+      {
+        "id": "open-file",
+        "title": "%command.openFile%",
+        "command": { "macos": "sh", "linux": "sh", "windows": "powershell" },
+        "args": {
+          "macos": ["${plugin:dir}/scripts/jump.sh"],
+          "linux": ["${plugin:dir}/scripts/jump.sh"],
+          "windows": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${plugin:dir}/scripts/jump.ps1"]
+        },
+        "env": {
+          "PLUGIN_EDITOR": "${setting:editor}",
+          "PLUGIN_ARGS": "${setting:args}",
+          "PLUGIN_ACTION": "file",
+          "PLUGIN_TARGET": "${file:path}",
+          "PLUGIN_PROJECT": "${project:root}",
+          "PLUGIN_DIR": "${file:dir}",
+          "PLUGIN_NAME": "${file:name}"
+        },
+        "shell": false,
+        "in": "background",
+        "save": "file",
+        "when": { "remote": false }
+      },
+      {
+        "id": "open-file-at-line",
+        "title": "%command.openFileAtLine%",
+        "command": { "macos": "sh", "linux": "sh", "windows": "powershell" },
+        "args": {
+          "macos": ["${plugin:dir}/scripts/jump.sh"],
+          "linux": ["${plugin:dir}/scripts/jump.sh"],
+          "windows": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${plugin:dir}/scripts/jump.ps1"]
+        },
+        "env": {
+          "PLUGIN_EDITOR": "${setting:editor}",
+          "PLUGIN_ARGS": "${setting:args}",
+          "PLUGIN_ACTION": "line",
+          "PLUGIN_TARGET": "${file:path}",
+          "PLUGIN_PROJECT": "${project:root}",
+          "PLUGIN_DIR": "${file:dir}",
+          "PLUGIN_NAME": "${file:name}",
+          "PLUGIN_LINE": "${file:line}",
+          "PLUGIN_COLUMN": "${file:column}",
+          "PLUGIN_SELECTION_START_LINE": "${selection:startLine}",
+          "PLUGIN_SELECTION_START_COLUMN": "${selection:startColumn}",
+          "PLUGIN_SELECTION_END_LINE": "${selection:endLine}",
+          "PLUGIN_SELECTION_END_COLUMN": "${selection:endColumn}"
+        },
+        "shell": false,
+        "in": "background",
+        "save": "file",
+        "when": { "remote": false }
+      },
+      {
+        "id": "open-folder",
+        "title": "%command.openFolder%",
+        "command": { "macos": "sh", "linux": "sh", "windows": "powershell" },
+        "args": {
+          "macos": ["${plugin:dir}/scripts/jump.sh"],
+          "linux": ["${plugin:dir}/scripts/jump.sh"],
+          "windows": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${plugin:dir}/scripts/jump.ps1"]
+        },
+        "env": {
+          "PLUGIN_EDITOR": "${setting:editor}",
+          "PLUGIN_ARGS": "${setting:args}",
+          "PLUGIN_ACTION": "folder",
+          "PLUGIN_TARGET": "${file:path}",
+          "PLUGIN_DIR": "${file:dir}",
+          "PLUGIN_NAME": "${file:name}"
+        },
+        "shell": false,
+        "in": "background",
+        "when": { "remote": false }
+      }
+    ],
+    "menus": [
+      {
+        "command": "open-file",
+        "where": ["file"],
+        "icon": "winc:open",
+        "when": { "remote": false }
+      },
+      {
+        "command": "open-file-at-line",
+        "where": ["editor", "tab"],
+        "title": "%menu.openFileAtLine%",
+        "icon": "winc:open",
+        "when": { "remote": false }
+      },
+      {
+        "command": "open-folder",
+        "where": ["folder"],
+        "icon": "winc:open",
+        "when": { "remote": false }
+      }
+    ]
+  }
+}

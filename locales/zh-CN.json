@@ -1,0 +1,12 @@
+{
+  "plugin.name": "跳转到外部编辑器",
+  "plugin.description": "从 Winc 的右键菜单在外部编辑器中打开文件或文件夹。",
+  "setting.editor.title": "目标编辑器位置",
+  "setting.editor.description": "目标编辑器可执行文件的命令名或完整路径。自动值为 zed，Windows 下为 Zed.exe。可通过“浏览”选择其他可执行文件。",
+  "setting.args.title": "参数",
+  "setting.args.description": "传给编辑器的参数，用 ; 分隔。变量：${file:path}、${project:root}、${file:dir}、${file:name}、${file:line}、${file:column}、${selection:startLine}、${selection:startColumn}、${selection:endLine}、${selection:endColumn}。位置变量由光标入口提供；某个为空时会去掉其前面的 :，展开后为空的参数会被忽略。",
+  "command.openFile": "在外部编辑器中打开",
+  "command.openFileAtLine": "在外部编辑器中打开（定位到光标行）",
+  "menu.openFileAtLine": "在外部编辑器中打开",
+  "command.openFolder": "在外部编辑器中打开文件夹"
+}

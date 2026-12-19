@@ -1,10 +1,14 @@
 {
   "$schema": "https://winc.si/schema/plugin.schema.json",
-  "id": "winc-jump-to-external-editor",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "license": "Apache-2.0",
+  "id": "leesings.jump-to-external-editor",
   "name": "%plugin.name%",
   "description": "%plugin.description%",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "winc": ">=0.3.798",
+  "platforms": ["macos", "linux", "windows"],
   "permissions": ["process"],
   "contributes": {
     "settings": [

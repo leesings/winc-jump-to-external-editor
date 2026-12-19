@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0
+
+- Move the plugin into `plugins/jump-to-external-editor` for Winc Registry publication.
+- Adopt the v1 declarative manifest fields and the `leesings.jump-to-external-editor` id.
+
 ## 0.5.0
 
 - Rename the plugin id from `winc-jump` to `winc-jump-to-external-editor`.
